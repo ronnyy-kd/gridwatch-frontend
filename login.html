@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in or sign up | GridWatch GH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Grid<span>Watch</span> GH</a>
+    <nav id="nav" aria-label="Main"></nav>
+  </header>
+  <main>
+    <div class="narrow">
+      <h1>Join your area’s power watch</h1>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-login" aria-selected="true">Log in</button>
+        <button type="button" role="tab" id="tab-register" aria-selected="false">Create account</button>
+      </div>
+
+      <form id="login-form" class="card">
+        <label for="l-email">Email</label>
+        <input id="l-email" type="email" required autocomplete="email">
+        <label for="l-pass">Password</label>
+        <input id="l-pass" type="password" required autocomplete="current-password">
+        <button class="btn" type="submit">Log in</button>
+        <p id="login-msg" class="msg" role="alert"></p>
+      </form>
+
+      <form id="register-form" class="card" hidden>
+        <label for="g-name">Full name</label>
+        <input id="g-name" required maxlength="100" autocomplete="name">
+        <label for="g-email">Email</label>
+        <input id="g-email" type="email" required autocomplete="email">
+        <label for="g-pass">Password (at least 6 characters)</label>
+        <input id="g-pass" type="password" required minlength="6" autocomplete="new-password">
+        <label for="g-city">City</label>
+        <input id="g-city" maxlength="100" placeholder="e.g. Accra">
+        <label for="g-hood">Suburb or neighbourhood</label>
+        <input id="g-hood" maxlength="100" placeholder="e.g. East Legon">
+        <label for="g-backup">Backup power setup</label>
+        <select id="g-backup">
+          <option value="none">None</option>
+          <option value="inverter">Inverter</option>
+          <option value="solar">Solar</option>
+          <option value="power bank">Power bank</option>
+          <option value="generator">Generator</option>
+        </select>
+        <button class="btn" type="submit">Create account</button>
+        <p id="register-msg" class="msg" role="alert"></p>
+      </form>
+    </div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

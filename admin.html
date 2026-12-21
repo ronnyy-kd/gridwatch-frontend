@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | GridWatch GH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Grid<span>Watch</span> GH</a>
+    <nav id="nav" aria-label="Main"></nav>
+  </header>
+  <main>
+    <section class="hero"><h1>Admin dashboard</h1></section>
+
+    <section aria-labelledby="m-h">
+      <h2 id="m-h">Platform metrics</h2>
+      <div id="metrics" class="metrics"></div>
+    </section>
+
+    <section aria-labelledby="mod-h">
+      <h2 id="mod-h">Moderate outage reports</h2>
+      <p class="meta">Verify trustworthy reports, remove false or spam ones.</p>
+      <div id="admin-reports" class="admin-list"></div>
+    </section>
+
+    <section aria-labelledby="adv-h">
+      <h2 id="adv-h">Official safety advisories</h2>
+      <form id="adv-form" class="card">
+        <input type="hidden" id="adv-id">
+        <label for="adv-title">Title</label>
+        <input id="adv-title" required maxlength="150">
+        <label for="adv-body">Advisory text</label>
+        <textarea id="adv-body" required></textarea>
+        <button class="btn" type="submit" id="adv-submit">Publish advisory</button>
+        <button class="btn secondary" type="button" id="adv-cancel" hidden>Cancel edit</button>
+        <p id="adv-msg" class="msg" role="alert"></p>
+      </form>
+      <div id="adv-list" class="admin-list"></div>
+    </section>
+
+    <section aria-labelledby="tip-h">
+      <h2 id="tip-h">Safety and energy-saving guides</h2>
+      <form id="tip-form" class="card">
+        <input type="hidden" id="tip-id">
+        <label for="tip-title">Title</label>
+        <input id="tip-title" required maxlength="150">
+        <label for="tip-cat">Topic</label>
+        <input id="tip-cat" required maxlength="40" placeholder="e.g. Battery Care">
+        <label for="tip-content">Guide text</label>
+        <textarea id="tip-content" required></textarea>
+        <button class="btn" type="submit" id="tip-submit">Add guide</button>
+        <button class="btn secondary" type="button" id="tip-cancel" hidden>Cancel edit</button>
+        <p id="tip-msg" class="msg" role="alert"></p>
+      </form>
+      <div id="tip-list" class="admin-list"></div>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

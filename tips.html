@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safety and energy-saving tips | GridWatch GH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Grid<span>Watch</span> GH</a>
+    <nav id="nav" aria-label="Main"></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Safety and energy-saving tips</h1>
+      <p>Protect your appliances, look after your batteries and get more from every unit. Save the guides you want to come back to.</p>
+    </section>
+    <div class="card">
+      <div class="row">
+        <div><label for="t-cat">Topic</label><select id="t-cat"><option value="">All topics</option></select></div>
+        <div><label for="t-q">Search</label><input id="t-q" placeholder="e.g. inverter"></div>
+        <div><label for="t-saved">Show</label>
+          <select id="t-saved"><option value="">All guides</option><option value="true">Saved guides only</option></select></div>
+      </div>
+    </div>
+    <div id="tips" class="tips" style="margin-top:1rem" aria-live="polite"></div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/tips.js"></script>
+</body>
+</html>

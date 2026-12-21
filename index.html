@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridWatch GH: community power status</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Grid<span>Watch</span> GH</a>
+    <nav id="nav" aria-label="Main"></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Is the power on where you are?</h1>
+      <p>Neighbours report outages and low voltage in real time, so you can plan your study, work and backup power around what is really happening.</p>
+    </section>
+
+    <div id="advisories"></div>
+
+    <section aria-labelledby="board-h">
+      <h2 id="board-h">Right now, by area</h2>
+      <p class="meta">Latest report per area in the last 24 hours. Select an area for its summary.</p>
+      <div id="board" class="board"><p class="empty">Loading…</p></div>
+    </section>
+
+    <div class="two-col">
+      <section class="card" aria-labelledby="post-h">
+        <h2 id="post-h">Report your power status</h2>
+        <p id="login-prompt">You need an account to post. <a href="login.html">Log in or sign up</a>.</p>
+        <form id="report-form" hidden>
+          <label for="r-area">Area or neighbourhood</label>
+          <input id="r-area" required maxlength="120" placeholder="e.g. East Legon">
+          <label for="r-status">Status</label>
+          <select id="r-status">
+            <option>Outage</option>
+            <option>Low Voltage</option>
+            <option>Power On</option>
+          </select>
+          <label for="r-duration">Estimated duration (optional)</label>
+          <input id="r-duration" maxlength="60" placeholder="e.g. about 2 hours">
+          <label for="r-notes">Notes (optional)</label>
+          <textarea id="r-notes" placeholder="e.g. Whole street is off, transformer sparked"></textarea>
+          <button class="btn" type="submit">Post report</button>
+          <p id="report-msg" class="msg" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="card" id="summary-box" aria-labelledby="sum-h">
+        <h2 id="sum-h">Area summary</h2>
+        <form id="summary-form">
+          <label for="summary-area">Choose an area</label>
+          <input id="summary-area" placeholder="e.g. Madina">
+          <button class="btn" type="submit">Show summary</button>
+        </form>
+        <div id="summary-out" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <section aria-labelledby="feed-h">
+      <h2 id="feed-h">All reports</h2>
+      <div class="card">
+        <div class="row">
+          <div><label for="f-area">Area</label><input id="f-area" placeholder="Any area"></div>
+          <div><label for="f-q">Search notes</label><input id="f-q" placeholder="e.g. transformer"></div>
+          <div><label for="f-status">Status</label>
+            <select id="f-status"><option value="">Any status</option><option>Power On</option><option>Outage</option><option>Low Voltage</option></select></div>
+          <div><label for="f-recency">Recency</label>
+            <select id="f-recency"><option value="">Any time</option><option value="1h">Last hour</option><option value="6h">Last 6 hours</option><option value="24h">Last 24 hours</option><option value="7d">Last 7 days</option></select></div>
+          <div><button class="btn secondary" type="button" id="f-clear">Clear filters</button></div>
+        </div>
+      </div>
+      <div id="feed" class="feed" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My profile | GridWatch GH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Grid<span>Watch</span> GH</a>
+    <nav id="nav" aria-label="Main"></nav>
+  </header>
+  <main>
+    <div class="narrow">
+      <h1>My profile</h1>
+      <p>Your area and backup setup help neighbours understand your reports.</p>
+      <form id="profile-form" class="card">
+        <p class="meta" id="p-email"></p>
+        <label for="p-name">Full name</label>
+        <input id="p-name" required maxlength="100">
+        <label for="p-city">City</label>
+        <input id="p-city" maxlength="100">
+        <label for="p-hood">Suburb or neighbourhood</label>
+        <input id="p-hood" maxlength="100">
+        <label for="p-backup">Backup power setup</label>
+        <select id="p-backup">
+          <option value="none">None</option>
+          <option value="inverter">Inverter</option>
+          <option value="solar">Solar</option>
+          <option value="power bank">Power bank</option>
+          <option value="generator">Generator</option>
+        </select>
+        <label for="p-pass">New password (leave blank to keep the current one)</label>
+        <input id="p-pass" type="password" minlength="6" autocomplete="new-password">
+        <button class="btn" type="submit">Save changes</button>
+        <p id="p-msg" class="msg" role="alert"></p>
+      </form>
+    </div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
